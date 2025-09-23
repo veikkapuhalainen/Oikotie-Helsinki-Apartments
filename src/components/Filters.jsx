@@ -51,14 +51,37 @@ export default function Filters({
         </select>
 
 
-        <input type="number" placeholder="Min Hinta (€)" value={minPrice} onChange={e => setMinPrice(e.target.value)} className="price-selector" />
-        <input type="number" placeholder="Max Hinta (€)" value={maxPrice} onChange={e => setMaxPrice(e.target.value)} className="price-selector" />
+        <input type="number" placeholder="Min Hinta (€)" value={minPrice} onChange={(e) => {
+          const cleaned = e.target.value.replace(/\D/g, "");
+          setMinPrice(cleaned);
+          }} 
+          className="price-selector" />
+        <input type="number" placeholder="Max Hinta (€)" value={maxPrice} onChange={(e) => {
+          const cleaned = e.target.value.replace(/\D/g, "");
+          setMaxPrice(cleaned);
+          }} className="price-selector" />
 
-        <input type="number" placeholder="Min Koko (m²)" value={minSize} onChange={e => setMinSize(e.target.value)} className="size-selector" />
-        <input type="number" placeholder="Max Koko (m²)" value={maxSize} onChange={e => setMaxSize(e.target.value)} className="size-selector" />
+        <input type="number" placeholder="Min Koko (m²)" value={minSize} onChange={(e) => {
+          const cleaned = e.target.value.replace(/\D/g, "");
+          setMinSize(cleaned);
+          }}
+          className="size-selector" />
+        <input type="number" placeholder="Max Koko (m²)" value={maxSize} onChange={(e) => {
+          const cleaned = e.target.value.replace(/\D/g, "");
+          setMaxSize(cleaned);
+          }}
+          className="size-selector" />
 
-        <input type="number" placeholder="Min Neliöhinta (€/m²)" value={minPricePerSqm} onChange={e => setMinPricePerSqm(e.target.value)} className="size-selector" />
-        <input type="number" placeholder="Max Neliöhinta (€/m²)" value={maxPricePerSqm} onChange={e => setMaxPricePerSqm(e.target.value)} className="size-selector" />
+        <input type="number" placeholder="Min Neliöhinta (€/m²)" value={minPricePerSqm} onChange={(e) => {
+          const cleaned = e.target.value.replace(/\D/g, "");
+          setMinPricePerSqm(cleaned);
+          }}
+          className="size-selector" />
+        <input type="number" placeholder="Max Neliöhinta (€/m²)" value={maxPricePerSqm} onChange={(e) => {
+          const cleaned = e.target.value.replace(/\D/g, "");
+          setMaxPricePerSqm(cleaned);
+          }}
+          className="size-selector" />
 
         <div className="room-selector">
           <p>Huoneita</p>
