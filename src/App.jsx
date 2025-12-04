@@ -18,6 +18,7 @@ const DEFAULTS = {
   maxPricePerSqm: '',
   rooms: [],
   conditions: [],
+  locations: [],
 };
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
   const [maxPricePerSqm, setMaxPricePerSqm] = useState('');
   const [selectedRooms, setSelectedRooms] = useState([]);
   const [selectedConditions, setSelectedConditions] = useState([]);
+  const [selectedLocations, setSelectedLocations] = useState([]);
   const [totalPages, setTotalPages] = useState(1);
   const [totalResults, setTotalResults] = useState(0); // filtered/correct total
   const [loading, setLoading] = useState(false);
@@ -57,6 +59,10 @@ function App() {
 
     if (applied.rooms?.length) params.append('rooms', applied.rooms.join(','));
     if (applied.conditions?.length) params.append('conditions', applied.conditions.join(','));
+
+    if (applied.locations?.length) {
+      params.append('districts', applied.locations.join(','));
+    }
 
     params.append('sort', applied.sortKey);
     params.append('page', currentPage);
@@ -96,6 +102,7 @@ function App() {
     setMaxPricePerSqm(DEFAULTS.maxPricePerSqm);
     setSelectedRooms(DEFAULTS.rooms);
     setSelectedConditions(DEFAULTS.conditions);
+    setSelectedLocations(DEFAULTS.locations);
     setCurrentPage(1);
     
     setApplied({ ...DEFAULTS });
@@ -114,6 +121,7 @@ function App() {
       maxPricePerSqm,
       rooms: selectedRooms,
       conditions: selectedConditions,
+      locations: selectedLocations,
     });
   };
 
@@ -146,6 +154,8 @@ function App() {
         setSelectedRooms={setSelectedRooms}
         selectedConditions={selectedConditions}
         setSelectedConditions={setSelectedConditions}
+        selectedLocations={selectedLocations}
+        setSelectedLocations={setSelectedLocations}
         onSearch={handleSearch}
         onClear={handleClearFilters}
       />
