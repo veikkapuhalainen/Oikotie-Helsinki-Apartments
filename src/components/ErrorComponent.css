@@ -1,21 +1,23 @@
 .error-container {
-  border: 1px solid #ff4d4f;
-  background-color: #fff1f0;
-  padding: 16px;
-  border-radius: 8px;
-  color: #a8071a;
-  max-width: 400px;
-  margin: 20px auto;
+  border: 1px solid var(--danger);
+  background-color: var(--danger-subtle);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  color: var(--danger);
+  max-width: 420px;
+  margin: var(--space-5) auto;
   text-align: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-xs);
 }
 
 .error-title {
-  margin: 0 0 8px;
-  font-size: 20px;
+  margin: 0 0 var(--space-2);
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 .error-message {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
 }

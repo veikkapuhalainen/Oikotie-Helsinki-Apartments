@@ -71,9 +71,10 @@ function App() {
     try {
       const res = await fetch(`/api/apartments?${params.toString()}`);
       const data = await res.json();
+      const total = data.total || 0;
       setApartments(data.apartments || []);
-      setTotalResults(data.total || 0);
-      setTotalPages(Math.ceil(data.total / PAGE_SIZE));
+      setTotalResults(total);
+      setTotalPages(Math.max(1, Math.ceil(total / PAGE_SIZE)));
 
     } catch (err) {
       console.error('❌ Failed to fetch apartments:', err);
@@ -126,12 +127,39 @@ function App() {
   };
 
 
+  const resultsLabel = loading ? "..." : totalResults.toLocaleString("fi-FI");
+  const hasResults = totalResults > 0;
+
   return (
-    <div className="p-4 bg-blue-50 min-h-screen">
+    <div className="app-shell">
       <header className="app-header">
-        <h1 className="app-title">🏠 Oikotie-Haku</h1>
+        <a href="/" className="app-brand" aria-label="Oikotie-Haku etusivu">
+          <svg
+            className="app-brand__mark"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V10.5Z" />
+          </svg>
+          <h1 className="app-title">Oikotie-Haku</h1>
+        </a>
         <div className="results-count">
-          <span>{loading ? "..." : totalResults}</span> asuntoa löytyi {totalResults === 0 ? '❌' : '✅'}
+          <span
+            className={
+              "results-count__status " +
+              (hasResults
+                ? "results-count__status--positive"
+                : "results-count__status--empty")
+            }
+            aria-hidden="true"
+          />
+          <span className="results-count__value">{resultsLabel}</span>
+          <span>asuntoa löytyi</span>
         </div>
       </header>
 
