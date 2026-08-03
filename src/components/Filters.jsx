@@ -78,6 +78,7 @@ export default function Filters({
         { key: "lehtisaari", label: "Lehtisaari" },
         { key: "malmi", label: "Malmi" },
         { key: "malminkartano", label: "Malminkartano" },
+        { key: "maunula", label: "Maunula" },
         { key: "meilahti", label: "Meilahti" },
         { key: "mellunmaki", label: "Mellunmäki" },
         { key: "munkkiniemi", label: "Munkkiniemi" },

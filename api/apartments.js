@@ -236,6 +236,7 @@ export const HELSINKI_DISTRICTS = {
   lehtisaari: [1707, 4, "Lehtisaari, Helsinki"],
   malmi: [1676, 4, "Malmi, Helsinki"],
   malminkartano: [335094, 4, "Malminkartano, Helsinki"],
+  maunula: [335083, 4, "Maunula, Helsinki"],
   meilahti: [1653, 4, "Meilahti, Helsinki"],
   mellunmaki: [335120, 4, "Mellunmäki, Helsinki"],
   munkkiniemi: [1668, 4, "Munkkiniemi, Helsinki"],
